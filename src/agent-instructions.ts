@@ -1,7 +1,23 @@
-/** Instructions a coding agent can follow to add the chart to a private repository via the Action. */
-export const AGENT_INSTRUCTIONS = `Add a weekly lines-of-code chart to this repo's README using the GitHub Action PaulGoldschmidt/lines-of-code-history@v1:
-hand-drawn style, one light and one dark version chosen by the reader's GitHub theme. The repo is private, so use the
-Action, not the hosted loc-history.com chart. Open one PR and do not merge it.
+/** Instructions a coding agent can follow to add the chart to a repository: hosted if public, via the Action otherwise. */
+export const AGENT_INSTRUCTIONS = `Add a weekly lines-of-code chart to this repo's README with PaulGoldschmidt/lines-of-code-history: hand-drawn style,
+one light and one dark version chosen by the reader's GitHub theme. Open one PR and do not merge it.
+
+First check the visibility: gh repo view --json visibility --jq .visibility
+
+PUBLIC REPO: use the hosted chart from loc-history.com. It needs no workflow and updates itself.
+- curl -s "https://loc-history.com/api/loc?repos=<owner>/<repo>". If "errors" has an entry with "transient": true,
+  GitHub is still computing the statistics: wait a minute and try again. Any other error (for example more than
+  10,000 commits) means the hosted chart cannot show this repo: follow the PRIVATE REPO steps instead.
+- README: add only this under the intro paragraph, with no caption or other text:
+  <a href="https://loc-history.com/?repos=<owner>/<repo>&style=sketch">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://loc-history.com/svg?repos=<owner>/<repo>&style=sketch&theme=dark">
+      <img alt="Lines of code in this repository over time" src="https://loc-history.com/svg?repos=<owner>/<repo>&style=sketch&theme=light">
+    </picture>
+  </a>
+- In the PR description, give the current line count (repos[0].summary.net in that JSON). Skip the steps below.
+
+PRIVATE REPO: use the GitHub Action, not the hosted chart, which only sees public repos.
 
 1. Create .github/workflows/loc-history.yml with exactly this content. Only LOC_EXCLUDE changes per repo:
 

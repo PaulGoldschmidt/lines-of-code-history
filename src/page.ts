@@ -217,8 +217,8 @@ footer p{margin:0 0 8px}
   </section>
 
   <section class="card" id="agentCard">
-    <h2>Private repository? Hand this to your coding agent</h2>
-    <p class="lede" style="font-size:13px;margin-bottom:10px">The hosted charts only see public repositories. For a private one, paste these instructions into Claude Code, Codex or Copilot. The agent sets up the GitHub Action, picks sensible excludes and opens a pull request with the chart.</p>
+    <h2>Let your coding agent add it to your README</h2>
+    <p class="lede" style="font-size:13px;margin-bottom:10px">Paste these instructions into Claude Code, Codex or Copilot inside your repository. The agent opens a pull request with the chart: the hosted one for a public repository, or the GitHub Action with sensible excludes for a private one or one past 10,000 commits.</p>
     <div class="snippet-head"><span>Agent instructions</span><button class="ghost" type="button" data-copy="agentText">Copy</button></div>
     <pre id="agentText">${escapeXml(AGENT_INSTRUCTIONS)}</pre>
   </section>
