@@ -115,6 +115,9 @@ code{background:var(--code);border-radius:4px;padding:1px 5px;font-size:.92em;fo
 
 /* table + footer */
 details summary{cursor:pointer;font-weight:600}
+.agent{display:flex;align-items:baseline;gap:12px}
+.agent details{flex:1;min-width:0}
+.agent pre{margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--border)}
 th:first-child,td:first-child{text-align:left}
@@ -216,11 +219,9 @@ footer p{margin:0 0 8px}
     <div class="feature"><h3>Any size of repository</h3><p>GitHub's API stops at 10,000 commits. The <a href="${REPO_URL}#the-github-action">GitHub Action</a> and <a href="${REPO_URL}#the-cli">CLI</a> render from a clone instead and can exclude lockfiles or vendored code.</p></div>
   </section>
 
-  <section class="card" id="agentCard">
-    <h2>Let your coding agent add it to your README</h2>
-    <p class="lede" style="font-size:13px;margin-bottom:10px">Paste these instructions into Claude Code, Codex or Copilot inside your repository. The agent opens a pull request with the chart: the hosted one for a public repository, or the GitHub Action with sensible excludes for a private one or one past 10,000 commits.</p>
-    <div class="snippet-head"><span>Agent instructions</span><button class="ghost" type="button" data-copy="agentText">Copy</button></div>
-    <pre id="agentText">${escapeXml(AGENT_INSTRUCTIONS)}</pre>
+  <section class="card agent" id="agentCard">
+    <details><summary>Let your coding agent add the chart to your README</summary><pre id="agentText">${escapeXml(AGENT_INSTRUCTIONS)}</pre></details>
+    <button class="ghost" type="button" data-copy="agentText">Copy instructions</button>
   </section>
 </main>
 
