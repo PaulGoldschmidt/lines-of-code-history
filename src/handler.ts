@@ -2,6 +2,7 @@ import { MAX_SERIES, parseTheme, parseStyle, parseXAxis, renderChart, renderMess
 import { GitHubError, parseRepo } from './github.js';
 import { RepoLoader } from './loader.js';
 import { renderPage } from './page.js';
+import { AGENT_INSTRUCTIONS } from './agent-instructions.js';
 import { cumulative, describeChart, isoDate, parseSeriesType, summarize } from './series.js';
 import type { SeriesType, WeeklyRow } from './types.js';
 
@@ -187,6 +188,10 @@ export function createHandler(options: HandlerOptions = {}): FetchHandler {
         case '/index.html':
           return new Response(renderPage(), {
             headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+          });
+        case '/agent-instructions.txt':
+          return new Response(AGENT_INSTRUCTIONS, {
+            headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
           });
         case '/svg':
           return await svg(url);

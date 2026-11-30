@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHandler, parseParams } from '../src/handler.js';
 import { RepoLoader } from '../src/loader.js';
+import { AGENT_INSTRUCTIONS } from '../src/agent-instructions.js';
 
 const week = Date.UTC(2024, 0, 7) / 1000;
 const payload = [
@@ -46,6 +47,14 @@ test('GET / serves the web UI', async () => {
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type') ?? '', /text\/html/);
   assert.match(await res.text(), /Lines of Code History/);
+});
+
+test('GET /agent-instructions.txt serves the agent instructions as plain text', async () => {
+  const { handler } = makeHandler({});
+  const res = await get(handler, '/agent-instructions.txt');
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type') ?? '', /text\/plain/);
+  assert.equal(await res.text(), AGENT_INSTRUCTIONS);
 });
 
 test('GET /svg renders a chart with caching headers', async () => {
