@@ -8,23 +8,13 @@ Follow the instructions at https://loc-history.com/agent-instructions.txt to add
 
 See how the lines of code in a GitHub repository changed over time. It is [star-history](https://github.com/star-history/star-history), but for code: give it `owner/repo`, get an SVG chart you can embed in your README, and it keeps itself up to date.
 
-<!-- This repository's own chart, worth showing once it has some history:
-<a href="https://loc-history.com/?repos=PaulGoldschmidt/lines-of-code-history">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://loc-history.com/svg?repos=PaulGoldschmidt/lines-of-code-history&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://loc-history.com/svg?repos=PaulGoldschmidt/lines-of-code-history&theme=light">
-    <img alt="Lines of code history of this repository" src="https://loc-history.com/svg?repos=PaulGoldschmidt/lines-of-code-history&theme=light">
-  </picture>
-</a>
--->
+Here is honojs/hono, served live by [loc-history.com](https://loc-history.com), hand-drawn with `style=sketch` and counted from its first commit with `axis=timeline`:
 
-Here is vitejs/vite, served live by [loc-history.com](https://loc-history.com), hand-drawn with `style=sketch` and counted from its first commit with `axis=timeline`:
-
-<a href="https://loc-history.com/?repos=vitejs/vite&style=sketch&axis=timeline">
+<a href="https://loc-history.com/?repos=honojs/hono&style=sketch&axis=timeline">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://loc-history.com/svg?repos=vitejs/vite&style=sketch&axis=timeline&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://loc-history.com/svg?repos=vitejs/vite&style=sketch&axis=timeline&theme=light">
-    <img alt="Sketch-style lines of code timeline of vitejs/vite" src="https://loc-history.com/svg?repos=vitejs/vite&style=sketch&axis=timeline&theme=light">
+    <source media="(prefers-color-scheme: dark)" srcset="https://loc-history.com/svg?repos=honojs/hono&style=sketch&axis=timeline&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://loc-history.com/svg?repos=honojs/hono&style=sketch&axis=timeline&theme=light">
+    <img alt="Sketch-style lines of code timeline of honojs/hono" src="https://loc-history.com/svg?repos=honojs/hono&style=sketch&axis=timeline&theme=light">
   </picture>
 </a>
 
@@ -37,6 +27,10 @@ Several repositories on one chart, in the default clean style, for example expre
     <img alt="Lines of code history of expressjs/express and star-history/star-history" src="https://loc-history.com/svg?repos=expressjs/express,star-history/star-history&theme=light">
   </picture>
 </a>
+
+And this repository's own chart, rendered without the server by the GitHub Action from the full git history. [A workflow](.github/workflows/loc-history.yml) regenerates it on every push and commits the SVG:
+
+[![Lines of code history of this repository](./loc-history.svg)](.github/workflows/loc-history.yml)
 
 Two ways to use it:
 
