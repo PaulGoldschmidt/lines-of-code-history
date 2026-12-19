@@ -4,7 +4,7 @@ import { AGENT_INSTRUCTIONS } from './agent-instructions.js';
 const REPO_URL = 'https://github.com/PaulGoldschmidt/lines-of-code-history';
 
 /** Repositories offered as one-click examples. All are within GitHub's 10,000-commit statistics limit. */
-const EXAMPLES = ['expressjs/express', 'SchmiedmayerLab/MyHeartCounts-Firebase', 'vitejs/vite', 'fastapi/fastapi', 'star-history/star-history'];
+const EXAMPLES = ['expressjs/express', 'SchmiedmayerLab/MyHeartCounts-Firebase', 'honojs/hono', 'fastapi/fastapi', 'star-history/star-history'];
 
 /** The single-page web UI: pick repositories, preview the chart, share or embed it. */
 export function renderPage(): string {
