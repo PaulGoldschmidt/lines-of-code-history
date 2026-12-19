@@ -28,9 +28,9 @@ Several repositories on one chart, in the default clean style, for example expre
   </picture>
 </a>
 
-And this repository's own chart, rendered without the server by the GitHub Action from the full git history. [A workflow](.github/workflows/loc-history.yml) regenerates it on every push and commits the SVG:
+vitejs/vite has more than 10,000 commits, too many for GitHub's statistics API, so the hosted chart cannot draw it. The GitHub Action can: [this workflow](.github/workflows/loc-history.yml) checks vite out next to this repository, renders the chart from its full git history every week and commits the SVG:
 
-[![Lines of code history of this repository](./loc-history.svg)](.github/workflows/loc-history.yml)
+[![Lines of code history of vitejs/vite](./assets/vite-loc-history.svg)](.github/workflows/loc-history.yml)
 
 Two ways to use it:
 
@@ -145,6 +145,7 @@ The full example lives in [`examples/loc-history.yml`](examples/loc-history.yml)
 
 | Input | Default | Meaning |
 | --- | --- | --- |
+| `directory` | `.` | The git repository to chart, relative to the workspace. Check out another repository into a subfolder to chart it. |
 | `path` | `loc-history.svg` | Where to write the chart. |
 | `type` | `net` | `net` or `added`, as above. |
 | `theme` | `auto` | `light`, `dark` or `auto`. |

@@ -1,5 +1,5 @@
-# Dogfoods the action on this repository: same as examples/loc-history.yml, but `uses: ./`
-# runs the action from this checkout instead of the published v1 tag.
+# Dogfoods the action on vitejs/vite, which is over the 10k commit limit of the hosted chart.
+# `uses: ./` runs the action from this checkout instead of the published v1 tag.
 name: Lines of code history
 
 on:
@@ -17,20 +17,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
         with:
+          repository: vitejs/vite
+          path: vite
           fetch-depth: 0 # the whole history is needed
 
       - uses: ./
         id: loc
         with:
-          path: loc-history.svg
+          directory: vite
+          path: assets/vite-loc-history.svg
+          label: vitejs/vite
           theme: auto
-          exclude: package-lock.json
+          exclude: pnpm-lock.yaml
 
       - name: Commit the chart
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add loc-history.svg
-          git diff --cached --quiet || git commit -m "update lines of code chart (${{ steps.loc.outputs.total_lines }} lines)"
+          git add assets/vite-loc-history.svg
+          git diff --cached --quiet || git commit -m "update vite lines of code chart (${{ steps.loc.outputs.total_lines }} lines)"
           git push
