@@ -6,6 +6,10 @@ branding:
   color: 'blue'
 
 inputs:
+  directory:
+    description: 'The git repository to chart, relative to the workspace. Check out another repository into a subfolder to chart it.'
+    required: false
+    default: '.'
   path:
     description: 'Where to write the SVG chart, relative to the workspace.'
     required: false
@@ -78,6 +82,7 @@ runs:
       shell: bash
       env:
         ACTION_PATH: ${{ github.action_path }}
+        INPUT_DIRECTORY: ${{ inputs.directory }}
         INPUT_PATH: ${{ inputs.path }}
         INPUT_TYPE: ${{ inputs.type }}
         INPUT_THEME: ${{ inputs.theme }}
@@ -91,12 +96,13 @@ runs:
         INPUT_DATA: ${{ inputs.data }}
       run: |
         set -euo pipefail
-        if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+        [ -d "$INPUT_DIRECTORY" ] || { echo "::error::directory '$INPUT_DIRECTORY' does not exist. Check the repository out there first."; exit 1; }
+        if [ "$(git -C "$INPUT_DIRECTORY" rev-parse --is-shallow-repository)" = "true" ]; then
           echo "::error::This checkout is shallow, so the history is incomplete. Use actions/checkout with 'fetch-depth: 0'."
           exit 1
         fi
         data_file="${INPUT_DATA:-$RUNNER_TEMP/loc-history.json}"
-        args=("$PWD" --out "$INPUT_PATH" --type "$INPUT_TYPE" --theme "$INPUT_THEME" --style "$INPUT_STYLE" --axis "$INPUT_AXIS" --width "$INPUT_WIDTH" --height "$INPUT_HEIGHT" --label "$INPUT_LABEL" --ref "$INPUT_REF" --data "$data_file")
+        args=("$INPUT_DIRECTORY" --out "$INPUT_PATH" --type "$INPUT_TYPE" --theme "$INPUT_THEME" --style "$INPUT_STYLE" --axis "$INPUT_AXIS" --width "$INPUT_WIDTH" --height "$INPUT_HEIGHT" --label "$INPUT_LABEL" --ref "$INPUT_REF" --data "$data_file")
         IFS=',' read -ra patterns <<< "$INPUT_EXCLUDE"
         for p in "${patterns[@]}"; do
           p="${p#"${p%%[![:space:]]*}"}"; p="${p%"${p##*[![:space:]]}"}"
